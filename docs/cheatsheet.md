@@ -1,22 +1,4 @@
 ## x86-64 Assembly Cheatsheet
-
-## Contents
-
-- [Registers](#registers)
-- [Data size keywords](#data-size-keywords)
-- [Calling convention (System V AMD64)](#calling-convention-system-v-amd64)
-  - [Function arguments](#function-arguments--in-this-exact-order)
-  - [Register preservation](#register-preservation)
-- [Syscall convention](#syscall-convention)
-  - [Common Linux syscall numbers](#common-linux-syscall-numbers)
-- [Concrete examples](#concrete-examples)
-  - [Data movement](#data-movement)
-  - [Arithmetic & logic](#arithmetic--logic)
-  - [Compare & branch](#compare--branch)
-  - [Calls](#calls)
-- [Memory addressing](#memory-addressing)
-- [Quick Cheat Sheet](#quick-cheat-sheet)
-
 ### Registers
 
 | 64-bit | 32-bit | 16-bit | 8-bit | Typical use                    |

@@ -7,60 +7,59 @@ global ft_calloc
 
 ft_calloc:
         push rbx
+        push r12
+        mov rbx, rsi
 
-        mov rbx, rsi            ; save size
-
-        ; Check multiplication overflow
         test rbx, rbx
         jz .zero_size
 
-        mov rax, -1             ; SIZE_MAX
+        mov rax, -1
         xor edx, edx
-        div rbx                 ; SIZE_MAX / size
+        div rbx
+        cmp rdi, rax
+        ja .overflow
 
-        cmp rdi, rax            ; nmemb > SIZE_MAX / size?
-        ja .error
-
-        ; Calculate total size
-        mov rax, rdi            ; nmemb
-        imul rax, rsi           ; total = nmemb * size
-
-        ; Allocate memory
+        mov rax, rdi
+        imul rax, rsi
         mov rdi, rax
-        push rax                ; save total size
+        mov r12, rax
         call malloc
-        pop rcx                 ; rcx = total size
 
         test rax, rax
         jz .error
 
-        ; Zero the allocated memory
-        mov rdi, rax            ; destination pointer
-        xor edx, edx            ; zero value
+        mov rdi, rax
+        xor edx, edx
+        mov rcx, r12
 
-.zero_loop:
+.loop:
         test rcx, rcx
-        jz .zero_done
+        jz .done
 
-        mov byte [rdi], dl      ; write zero byte
-        inc rdi                 ; next byte
-        dec rcx                 ; remaining bytes
-        jmp .zero_loop
+        mov byte [rdi], dl
+        inc rdi
+        dec rcx
+        jmp .loop
 
-.zero_done:
-        ; Return allocated pointer
-        ; rax still holds the original pointer
+.done:
+        pop r12
         pop rbx
         ret
 
 .zero_size:
         xor edi, edi            ; malloc(0)
         call malloc
+        pop r12
         pop rbx
         ret
 
+.overflow:
+        call __errno_location wrt ..plt
+        mov dword [rax], 12
+        xor eax, eax
+
 .error:
-        xor eax, eax            ; return NULL
+        pop r12
         pop rbx
         ret
 

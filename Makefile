@@ -16,7 +16,7 @@ SRCS	= srcs/ft_strlen.s \
 
 OBJS	= $(SRCS:.s=.o)
 
-all: $(NAME) test
+all: $(NAME)
 
 $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)

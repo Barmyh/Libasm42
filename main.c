@@ -70,6 +70,20 @@ int main(void) {
 		printf("\n\n");
 	}
 
+	// ft_strdup
+	title("Test for ft_strdup");
+
+	for (int i = 0; tests[i]; i++) {
+		char *mine = ft_strdup(tests[i]);
+		char *libc = strdup(tests[i]);
+
+		printf("Test: \"%s\"\n", tests[i]);
+		if (mine && libc && strcmp(mine, libc) == 0)
+			printf(GREEN "OK\n" RESET);
+		else
+			printf(RED "KO\n" RESET);
+	}
+
 
 	// ft_write
 	title("Test for ft_write");
