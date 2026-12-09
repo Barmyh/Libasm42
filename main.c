@@ -82,6 +82,9 @@ int main(void) {
 			printf(GREEN "OK\n" RESET);
 		else
 			printf(RED "KO\n" RESET);
+
+		free(mine);
+		free(libc);
 	}
 
 
@@ -129,6 +132,9 @@ int main(void) {
                 printf(" | libc = [%zd] \"%s\"\n", libc, libc_buf);
 		printf(RESET);
 		printf("\n");
+
+		close(fd_mine);
+        close(fd_libc);
 	}
 	
 	// ft_calloc
@@ -146,11 +152,12 @@ int main(void) {
 			printf("size: %zu: both NULL\n", sizes[i]);
 		else if (mine == NULL || libc == NULL)
 			printf("size: %zu: different\n", sizes[i]);
-		else if (memcmp(mine, libc, sizes[i] * sizeof(int)) == 0)
+		else if (sizes[i] == 0 || memcmp(mine, libc, sizes[i] * sizeof(int)) == 0)
 			printf(GREEN "OK\n" RESET);
 		else
 			printf(RED "KO\n" RESET);
 		printf("\n");
+
 		free(mine);
 		free(libc);
 	}	
